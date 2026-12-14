@@ -804,12 +804,19 @@ function renderChoices() {
   list.replaceChildren(...(matches.length ? matches : [node('p', '', 'No supported asset matches this search.')]));
 }
 
+function routeBaseline(selectedChain) {
+  if (selectedChain === CHAINS.base) return 'vs ~12m multi-hop bridge';
+  if (selectedChain === CHAINS.ethereum) return 'vs ~18m LayerZero OFT';
+  return 'vs ~9m LayerZero OFT';
+}
+
 function renderPair(r) {
   const pair = `${r.from.key}/${r.pay.symbol}/${r.to.key}/${r.receive.symbol}`;
   if (pair === lastPair) return;
   lastPair = pair;
   // The currently selected EVM network sits in front, even when paying from Flare.
   const selected = r.from === FLARE ? r.to : r.from;
+  setText('baseline', routeBaseline(selected));
   const networks = $('evmNetworks');
   if (networks.dataset.network !== selected.key) {
     networks.dataset.network = selected.key;
@@ -2330,8 +2337,8 @@ function bindInspector() {
   $('clearLogBtn').addEventListener('click', () => $('guardLog').replaceChildren());
 }
 
-setText('baseline', `vs ~${Math.round(GLACIS_BASELINE_SECS / 60)}m LayerZero / Glacis`);
-setText('comparisonNote', 'Fill time starts after opening. The LayerZero / Glacis estimate is a USD₮0 benchmark. Actual times vary.');
+setText('baseline', routeBaseline(CHAINS.arbitrum));
+setText('comparisonNote', 'Fill time starts after opening. Baseline compares typical LayerZero USD₮0 OFT (~9m Arbitrum, ~18m Ethereum) and multi-hop bridge times (~12m Base). Actual times vary.');
 // Preserve early edits, including an empty input or invalid punctuation,
 // while the two modules were still loading on a slower connection.
 const initialAmount = $('amountInput');
