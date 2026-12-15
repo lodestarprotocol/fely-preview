@@ -9,10 +9,10 @@
   <meta name="theme-color" content="#09090f">
   <title>Fely simulator · Felynx Pro</title>
   <link rel="icon" type="image/svg+xml" href="./fely.svg">
-  <link rel="stylesheet" href="./demo.css?v=048ec5ba6c831eaa">
-  <link rel="modulepreload" href="./fast-bridge-core.mjs?v=a3fd3af7d4e8d98c">
-  <link rel="modulepreload" href="./live-config.mjs?v=7cb9b3673e91e9a5">
-  <script type="module" src="./demo.js?v=df48db647f5968f8"></script>
+  <link rel="stylesheet" href="./demo.css?v=6ae865e8cbd3e8bd">
+  <link rel="modulepreload" href="./fast-bridge-core.mjs?v=499ea2ea524336a7">
+  <link rel="modulepreload" href="./live-config.mjs?v=07686b6a0a4adf90">
+  <script type="module" src="./demo.js?v=fdf0258f2da9a50a"></script>
   <link rel="preload" as="font" type="font/woff2" href="./fonts/inter-ui.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="./fonts/archivo-amounts.woff2" crossorigin>
 </head>
@@ -284,8 +284,11 @@
         </div>
         <div class="hero" id="reviewHero"></div>
         <div class="detail-list" id="reviewDetails"></div>
-        <div class="approval" id="approvalInfo"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span></span></div>
-        <p class="notice" id="reviewAlert" role="alert" hidden></p>
+        <div class="review-notes">
+          <div class="approval" id="approvalInfo"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span></span></div>
+          <div class="approval" id="reviewAlert" role="status" hidden><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span></span></div>
+        </div>
+        <p class="notice" id="reviewWarning" role="alert" hidden></p>
         <button class="cta" id="confirmBtn" type="button">Simulate transfer</button>
       </section>
       <section class="stage" id="tracker" aria-labelledby="trackerTitle" hidden>
