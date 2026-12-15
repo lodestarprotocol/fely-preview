@@ -3,7 +3,7 @@
 // EIP-3085 wallet chain-addition metadata, and live solver error copy.
 // Zero external dependencies; safe for strict CSP browser execution and Node tests.
 
-import { CHAINS, TESTNET_CHAINS, isNonZeroAddress } from './fast-bridge-core.mjs?v=8fab7d47d143854f';
+import { CHAINS, TESTNET_CHAINS, isNonZeroAddress } from './fast-bridge-core.mjs?v=84b20d0d1dfe3966';
 
 // Populate ONLY with locally verified on-chain FelynxIntentBridge deployments before
 // enabling production signing. Both origin and destination ends must be non-zero.
