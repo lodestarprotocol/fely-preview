@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="theme-color" content="#09090f">
   <title>Fely simulator · Felynx Pro</title>
   <link rel="icon" type="image/svg+xml" href="./fely.svg">
-  <link rel="stylesheet" href="./demo.css">
-  <link rel="modulepreload" href="./fast-bridge-core.mjs">
-  <link rel="modulepreload" href="./live-config.mjs">
-  <script type="module" src="./demo.js"></script>
+  <link rel="stylesheet" href="./demo.css?v=048ec5ba6c831eaa">
+  <link rel="modulepreload" href="./fast-bridge-core.mjs?v=64533b826346ffad">
+  <link rel="modulepreload" href="./live-config.mjs?v=714cd27057eb0b3f">
+  <script type="module" src="./demo.js?v=41b4335a7707b9da"></script>
   <link rel="preload" as="font" type="font/woff2" href="./fonts/inter-ui.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="./fonts/archivo-amounts.woff2" crossorigin>
 </head>
@@ -285,7 +286,7 @@
         <div class="detail-list" id="reviewDetails"></div>
         <div class="approval" id="approvalInfo"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span></span></div>
         <p class="notice" id="reviewAlert" role="alert" hidden></p>
-        <button class="cta" id="confirmBtn" type="button">Confirm transfer</button>
+        <button class="cta" id="confirmBtn" type="button">Simulate transfer</button>
       </section>
       <section class="stage" id="tracker" aria-labelledby="trackerTitle" hidden>
         <div class="row stage-top">
@@ -296,13 +297,6 @@
         <ol class="steps" id="phaseGrid" aria-label="Transfer progress"></ol>
         <div id="trackerDetails" class="detail-list"></div>
         <p class="notice" id="trackerSub" role="status" hidden></p>
-        <section id="txRecovery" class="refund" hidden>
-          <label for="recoveryHash">Transaction hash</label>
-          <p>Paste the hash from your wallet to verify this transfer. Checking it sends no transaction.</p>
-          <input type="text" class="text-input address" id="recoveryHash" placeholder="0x…" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="recoveryError">
-          <div class="field-error" id="recoveryError" role="alert" hidden></div>
-          <button class="secondary wide" type="button" id="recoverBtn">Check transaction</button>
-        </section>
         <div class="refund" id="refundRow" hidden>
           <div class="row">
             <h3 id="refundTitle">Trustless refund</h3>
@@ -333,7 +327,13 @@
     <div id="searchBox" class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" class="text-input" id="searchInput" placeholder="Search asset or network" aria-label="Search asset or network" aria-controls="assetList" enterkeyhint="search" spellcheck="false" autocomplete="off"></div>
     <div class="filters" id="filters" role="group" aria-label="Network"></div>
     <span class="sr" id="resultCount" role="status"></span>
-    <div class="choices" id="assetList"></div>
+    <div id="pickerResults">
+      <div class="choices" id="assetList"></div>
+      <div id="noAssets">
+        <h3 id="noAssetsTitle">No matching assets</h3>
+        <button class="secondary" type="button" id="resetSearch">Clear filters</button>
+      </div>
+    </div>
     <p id="pickerHint"></p>
   </dialog>
   <dialog id="activity" aria-labelledby="activityTitle">
@@ -354,14 +354,6 @@
     </div>
     <p id="activityHint"></p>
     <div id="historyList" class="choices"></div>
-    <section id="intentLookup" class="refund" hidden>
-      <label for="lookupOrderIdInput">Look up by intent ID</label>
-      <p>Check any live intent directly on-chain by ID, even from a new browser.</p>
-      <select class="text-input" id="lookupOriginSel" aria-label="Origin network"></select>
-      <input type="text" class="text-input address" id="lookupOrderIdInput" placeholder="0x… (64-hex intent ID)" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="lookupOrderError">
-      <div class="field-error" id="lookupOrderError" role="alert" hidden></div>
-      <button type="button" class="secondary wide" id="lookupOrderBtn">Look up intent</button>
-    </section>
     <button type="button" class="secondary wide" id="tryRefund" hidden>Try a refund preview</button>
   </dialog>
   <dialog id="walletDialog" aria-labelledby="walletTitle">
